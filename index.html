@@ -6,12 +6,13 @@
   <title>Pour toi ❤️</title>
   <style>
     :root {
-      --bg1: #160913;
-      --bg2: #3b142c;
-      --card: rgba(38, 16, 31, 0.78);
-      --accent: #ff5c8a;
-      --accent2: #ff9ebb;
-      --text: #fff6f9;
+      --bg1: #120610;
+      --bg2: #3b122b;
+      --card: rgba(34, 13, 28, 0.82);
+      --accent: #ff4d83;
+      --accent2: #ffb3cb;
+      --gold: #ffd9a0;
+      --text: #fff7fa;
     }
     * { box-sizing: border-box; }
     body {
@@ -19,7 +20,7 @@
       min-height: 100vh;
       display: grid;
       place-items: center;
-      background: radial-gradient(circle at top, var(--bg2), var(--bg1));
+      background: radial-gradient(circle at 50% 0%, var(--bg2), var(--bg1) 72%);
       color: var(--text);
       font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
       padding: 20px;
@@ -34,14 +35,14 @@
     .app {
       position: relative;
       z-index: 2;
-      width: min(540px, 100%);
+      width: min(560px, 100%);
       background: var(--card);
-      backdrop-filter: blur(14px);
+      backdrop-filter: blur(16px);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 28px;
-      padding: 30px 26px;
+      border-radius: 30px;
+      padding: 28px 24px;
       text-align: center;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.62);
     }
     .topbar {
       display: flex;
@@ -50,103 +51,166 @@
       gap: 10px;
       margin-bottom: 14px;
       font-size: 0.85rem;
-      opacity: 0.85;
+      color: var(--accent2);
     }
     .pill {
       background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       color: var(--text);
       border-radius: 999px;
       padding: 6px 12px;
       cursor: pointer;
+      font-size: 0.82rem;
     }
+    .lock-screen {
+      padding: 18px 8px 8px;
+    }
+    .lock-screen.hidden { display: none; }
+    .lock-icon {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 8px 18px rgba(255, 77, 131, 0.45));
+    }
+    .hint {
+      font-size: 0.9rem;
+      color: var(--gold);
+      margin: 0 0 14px;
+    }
+    .code-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    input.code-input {
+      width: min(220px, 100%);
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 179, 203, 0.35);
+      background: rgba(0, 0, 0, 0.35);
+      color: var(--text);
+      text-align: center;
+      font-size: 1rem;
+      outline: none;
+    }
+    .error-msg {
+      min-height: 20px;
+      font-size: 0.88rem;
+      color: #ff94b3;
+    }
+    .main-screen.hidden { display: none; }
     h1 {
-      margin: 0 0 8px;
-      font-size: clamp(1.6rem, 4vw, 2.1rem);
+      margin: 0 0 6px;
+      font-size: clamp(1.6rem, 4vw, 2.15rem);
       letter-spacing: -0.02em;
     }
     p.sub {
-      margin: 0 0 22px;
+      margin: 0 0 16px;
       color: var(--accent2);
       font-size: 0.98rem;
+    }
+    .progress-wrap {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      transition: width 0.35s ease;
     }
     .grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
     button.note {
       aspect-ratio: 1 / 1;
-      border: 1px solid rgba(255, 158, 187, 0.25);
+      border: 1px solid rgba(255, 179, 203, 0.25);
       border-radius: 20px;
-      background: rgba(255, 92, 138, 0.14);
+      background: rgba(255, 77, 131, 0.14);
       color: var(--text);
       font-size: 1.9rem;
       cursor: pointer;
-      transition: transform 0.18s ease, background 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.2s ease, background 0.25s ease, box-shadow 0.25s ease;
     }
     button.note:hover {
       transform: translateY(-3px) scale(1.04);
-      background: rgba(255, 92, 138, 0.26);
-      box-shadow: 0 10px 24px rgba(255, 92, 138, 0.22);
+      background: rgba(255, 77, 131, 0.28);
+      box-shadow: 0 12px 26px rgba(255, 77, 131, 0.24);
     }
     button.note.opened {
-      background: linear-gradient(145deg, var(--accent), #d9386a);
-      border-color: transparent;
-      box-shadow: 0 10px 26px rgba(255, 92, 138, 0.35);
+      background: linear-gradient(145deg, var(--accent), #c92a63);
+      border-color: rgba(255, 217, 160, 0.45);
+      box-shadow: 0 10px 26px rgba(255, 77, 131, 0.38);
     }
     .message-box {
-      min-height: 92px;
+      min-height: 96px;
       display: grid;
       place-items: center;
       padding: 18px;
       border-radius: 18px;
-      background: rgba(0, 0, 0, 0.28);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.09);
       font-size: 1.12rem;
-      line-height: 1.55;
+      line-height: 1.58;
     }
     .counter {
-      margin-top: 12px;
+      margin-top: 11px;
       font-size: 0.9rem;
-      opacity: 0.8;
+      opacity: 0.84;
     }
     .final-letter {
       display: none;
       margin-top: 18px;
       padding: 20px;
-      border-radius: 20px;
-      background: linear-gradient(160deg, rgba(255, 92, 138, 0.2), rgba(255, 255, 255, 0.05));
-      border: 1px solid rgba(255, 158, 187, 0.35);
+      border-radius: 22px;
+      background: linear-gradient(160deg, rgba(255, 77, 131, 0.22), rgba(255, 217, 160, 0.08));
+      border: 1px solid rgba(255, 217, 160, 0.35);
       text-align: left;
-      line-height: 1.65;
-      animation: fadeIn 0.6s ease;
+      line-height: 1.68;
+      animation: fadeIn 0.65s ease;
     }
     .final-letter.show { display: block; }
     .final-letter h2 {
       margin: 0 0 8px;
-      font-size: 1.2rem;
-      color: var(--accent2);
+      font-size: 1.22rem;
+      color: var(--gold);
     }
     .actions {
-      margin-top: 14px;
+      margin-top: 16px;
       display: flex;
       gap: 10px;
       justify-content: center;
       flex-wrap: wrap;
     }
-    .btn-main {
+    .btn-main, .btn-ghost {
       border: 0;
       border-radius: 999px;
-      padding: 10px 18px;
-      background: var(--accent);
-      color: white;
+      padding: 11px 18px;
       font-weight: 600;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.92rem;
+    }
+    .btn-main {
+      background: linear-gradient(135deg, var(--accent), #e0316b);
+      color: white;
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--text);
     }
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
+      from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
   </style>
@@ -160,31 +224,52 @@
       <button class="pill" id="soundBtn" type="button">🔊 Son : ON</button>
     </div>
 
-    <h1>Pour toi, mon cœur</h1>
-    <p class="sub">Ouvre chaque enveloppe… il y a un petit bout de moi dedans.</p>
-
-    <div class="grid" id="grid"></div>
-
-    <div class="message-box" id="message">
-      Clique sur une enveloppe pour commencer.
-    </div>
-    <div class="counter" id="counter">0 / 6 découverts</div>
-
-    <section class="final-letter" id="finalLetter">
-      <h2>Le mot de la fin</h2>
-      <p id="finalText">
-        Merci d'être la meilleure partie de mes journées. Peu importe ce qu'il se passe dehors,
-        avec toi j'ai toujours l'impression d'être à la maison. Je t'aime plus que ce que je sais écrire.
-      </p>
-      <div class="actions">
-        <button class="btn-main" id="replayBtn" type="button">Relire les cœurs</button>
+    <section class="lock-screen" id="lockScreen">
+      <div class="lock-icon">🔒</div>
+      <h1>Un petit secret pour toi</h1>
+      <p class="hint" id="hintText">Indice : laisse vide ou mets ton mot secret</p>
+      <div class="code-row">
+        <input class="code-input" id="codeInput" type="text" placeholder="Mot secret..." autocomplete="off" />
+        <button class="btn-main" id="unlockBtn" type="button">Ouvrir</button>
       </div>
+      <div class="error-msg" id="errorMsg"></div>
+    </section>
+
+    <section class="main-screen hidden" id="mainScreen">
+      <h1 id="titleText">Pour toi, mon cœur</h1>
+      <p class="sub">Chaque enveloppe cache un morceau de ce que je ressens.</p>
+
+      <div class="progress-wrap" aria-hidden="true">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <div class="grid" id="grid"></div>
+
+      <div class="message-box" id="message">
+        Clique sur une enveloppe pour commencer.
+      </div>
+      <div class="counter" id="counter">0 / 6 découverts</div>
+
+      <section class="final-letter" id="finalLetter">
+        <h2>Pour toi, jusqu'au bout</h2>
+        <p id="finalText">
+          Merci d'être la meilleure partie de mes journées. Peu importe ce qu'il se passe dehors,
+          avec toi j'ai toujours l'impression d'être à la maison. Je t'aime fort.
+        </p>
+        <div class="actions">
+          <a class="btn-main" id="smsLink" href="sms:?body=J%27ai%20tout%20ouvert%20ton%20site%2C%20je%20t%27aime%20%E2%9D%A4%EF%B8%8F">Envoyer un SMS</a>
+          <button class="btn-ghost" id="copyBtn" type="button">Copier ma réponse</button>
+          <button class="btn-ghost" id="replayBtn" type="button">Recommencer</button>
+        </div>
+      </section>
     </section>
   </main>
 
   <script>
-    // Personnalise ici :
-    const START_DATE = null; // Ex: "2024-06-15" pour afficher le nombre de jours ensemble
+    // === PERSONNALISATION ===
+    const SECRET_CODE = ""; // Mets un mot en minuscules (ex: "paris") ou laisse "" pour ouvrir direct
+    const HINT = "Indice : clique sur Ouvrir pour entrer.";
+    const START_DATE = null; // Ex: "2024-06-15"
     const messages = [
       "Même dans mes pires journées, penser à toi suffit à tout adoucir.",
       "J'adore ta voix, ton rire, et même la façon dont tu boudes parfois.",
@@ -194,14 +279,36 @@
       "Bonus : ce lien vaut un câlin géant dès qu'on se voit."
     ];
 
-    const grid = document.getElementById("grid");
-    const box = document.getElementById("message");
-    const counter = document.getElementById("counter");
-    const finalLetter = document.getElementById("finalLetter");
-    const soundBtn = document.getElementById("soundBtn");
-    const replayBtn = document.getElementById("replayBtn");
-    const daysBadge = document.getElementById("daysBadge");
+    const STORAGE_KEY = "pour_elle_opened_v2";
+    const lockScreen = document.getElementById("lockScreen");
+    const mainScreen = document.getElementById("mainScreen");
+    const hintText = document.getElementById("hintText");
+    const codeInput = document.getElementById("codeInput");
+    const unlockBtn = document.getElementById("unlockBtn");
+    const errorMsg = document.getElementById("errorMsg");
 
+    hintText.textContent = SECRET_CODE ? HINT : "Aucun code requis — clique sur Ouvrir.";
+
+    function unlock() {
+      const val = codeInput.value.trim().toLowerCase();
+      if (!SECRET_CODE || val === SECRET_CODE.toLowerCase()) {
+        lockScreen.classList.add("hidden");
+        mainScreen.classList.remove("hidden");
+        spawnHearts(28, window.innerWidth / 2, window.innerHeight * 0.35);
+        playChime(659.25);
+      } else {
+        errorMsg.textContent = "Presque… réessaie encore.";
+      }
+    }
+
+    unlockBtn.addEventListener("click", unlock);
+    codeInput.addEventListener("keydown", (e) => { if (e.key === "Enter") unlock(); });
+    if (!SECRET_CODE) {
+      lockScreen.classList.add("hidden");
+      mainScreen.classList.remove("hidden");
+    }
+
+    const daysBadge = document.getElementById("daysBadge");
     if (START_DATE) {
       const diff = Math.floor((Date.now() - new Date(START_DATE).getTime()) / 86400000);
       if (!Number.isNaN(diff) && diff >= 0) {
@@ -211,6 +318,7 @@
 
     let soundOn = true;
     let audioCtx = null;
+    const soundBtn = document.getElementById("soundBtn");
     function playChime(freq = 587.33) {
       if (!soundOn) return;
       try {
@@ -226,16 +334,21 @@
         osc.stop(audioCtx.currentTime + 0.46);
       } catch {}
     }
-
     soundBtn.addEventListener("click", () => {
       soundOn = !soundOn;
       soundBtn.textContent = soundOn ? "🔊 Son : ON" : "🔇 Son : OFF";
     });
 
-    // Pluie de cœurs sur canvas
+    // Étoiles + cœurs flottants
     const canvas = document.getElementById("fx");
     const ctx = canvas.getContext("2d");
     const particles = [];
+    const stars = Array.from({ length: 45 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: 0.7 + Math.random() * 1.6,
+      phase: Math.random() * Math.PI * 2
+    }));
 
     function resize() {
       canvas.width = window.innerWidth;
@@ -245,13 +358,13 @@
     window.addEventListener("resize", resize);
 
     function spawnHearts(count = 16, x = window.innerWidth / 2, y = window.innerHeight / 2) {
-      const glyphs = ["❤️", "🩷", "✨", "💖"];
+      const glyphs = ["❤️", "🩷", "✨", "💖", "🫶"];
       for (let i = 0; i < count; i++) {
         particles.push({
-          x: x + (Math.random() - 0.5) * 80,
+          x: x + (Math.random() - 0.5) * 90,
           y: y + (Math.random() - 0.5) * 40,
-          vx: (Math.random() - 0.5) * 3.2,
-          vy: -1.5 - Math.random() * 3.5,
+          vx: (Math.random() - 0.5) * 3.4,
+          vy: -1.6 - Math.random() * 3.4,
           size: 14 + Math.random() * 14,
           alpha: 1,
           glyph: glyphs[Math.floor(Math.random() * glyphs.length)]
@@ -259,14 +372,25 @@
       }
     }
 
+    let tick = 0;
     function drawFx() {
+      tick += 0.03;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (const s of stars) {
+        const a = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(tick + s.phase));
+        ctx.fillStyle = `rgba(255, 235, 244, ${a.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(s.x * canvas.width, s.y * canvas.height, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
         p.x += p.vx;
         p.y += p.vy;
-        p.vy += 0.04;
-        p.alpha -= 0.012;
+        p.vy += 0.035;
+        p.alpha -= 0.011;
         if (p.alpha <= 0) {
           particles.splice(i, 1);
           continue;
@@ -280,6 +404,18 @@
     }
     drawFx();
 
+    const grid = document.getElementById("grid");
+    const box = document.getElementById("message");
+    const counter = document.getElementById("counter");
+    const progressBar = document.getElementById("progressBar");
+    const finalLetter = document.getElementById("finalLetter");
+    const replayBtn = document.getElementById("replayBtn");
+    const copyBtn = document.getElementById("copyBtn");
+
+    let saved = [];
+    try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch {}
+    const opened = new Set(saved.filter((n) => Number.isInteger(n) && n >= 0 && n < messages.length));
+
     let typingTimer = null;
     function typeMessage(text) {
       clearInterval(typingTimer);
@@ -289,10 +425,18 @@
         box.textContent += text[i];
         i++;
         if (i >= text.length) clearInterval(typingTimer);
-      }, 24);
+      }, 22);
     }
 
-    const opened = new Set();
+    function syncProgress() {
+      counter.textContent = `${opened.size} / ${messages.length} découverts`;
+      progressBar.style.width = `${(opened.size / messages.length) * 100}%`;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...opened])); } catch {}
+      if (opened.size === messages.length) {
+        finalLetter.classList.add("show");
+      }
+    }
+
     const notes = [];
     const scale = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
 
@@ -300,12 +444,15 @@
       const btn = document.createElement("button");
       btn.className = "note";
       btn.type = "button";
-      btn.textContent = "💌";
+      const already = opened.has(index);
+      btn.textContent = already ? "❤️" : "💌";
+      if (already) btn.classList.add("opened");
       btn.setAttribute("aria-label", `Message ${index + 1}`);
 
-      btn.addEventListener("click", (e) => {
+      btn.addEventListener("click", () => {
         const rect = btn.getBoundingClientRect();
-        spawnHearts(14, rect.left + rect.width / 2, rect.top + rect.height / 2);
+        const wasComplete = opened.size === messages.length;
+        spawnHearts(16, rect.left + rect.width / 2, rect.top + rect.height / 2);
         playChime(scale[index % scale.length]);
 
         btn.textContent = "❤️";
@@ -313,14 +460,13 @@
         opened.add(index);
 
         typeMessage(msg);
-        counter.textContent = `${opened.size} / ${messages.length} découverts`;
+        syncProgress();
 
-        if (opened.size === messages.length) {
+        if (!wasComplete && opened.size === messages.length) {
           setTimeout(() => {
-            finalLetter.classList.add("show");
-            spawnHearts(40, window.innerWidth / 2, window.innerHeight * 0.45);
+            spawnHearts(48, window.innerWidth / 2, window.innerHeight * 0.42);
             playChime(1174.66);
-          }, 900);
+          }, 650);
         }
       });
 
@@ -328,9 +474,27 @@
       grid.appendChild(btn);
     });
 
+    if (opened.size > 0) {
+      box.textContent = "Tu as déjà commencé à ouvrir tes messages ❤️";
+      syncProgress();
+    }
+
+    copyBtn.addEventListener("click", async () => {
+      const reply = "J'ai tout ouvert ton site, c'était trop mignon ❤️";
+      try {
+        await navigator.clipboard.writeText(reply);
+        copyBtn.textContent = "Copié !";
+      } catch {
+        copyBtn.textContent = "Sélectionne le SMS";
+      }
+      setTimeout(() => { copyBtn.textContent = "Copier ma réponse"; }, 1800);
+    });
+
     replayBtn.addEventListener("click", () => {
       opened.clear();
+      try { localStorage.removeItem(STORAGE_KEY); } catch {}
       finalLetter.classList.remove("show");
+      progressBar.style.width = "0%";
       counter.textContent = `0 / ${messages.length} découverts`;
       box.textContent = "Prête pour un second tour ?";
       notes.forEach((btn) => {
