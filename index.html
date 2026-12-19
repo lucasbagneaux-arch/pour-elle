@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pour toi</title>
+  <style>
+    :root {
+      --bg: #1b0f17;
+      --card: #2b1725;
+      --accent: #ff5c8a;
+      --text: #fff5f8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top, #3a192e, var(--bg));
+      color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 24px;
+    }
+    .app {
+      width: min(520px, 100%);
+      background: color-mix(in srgb, var(--card) 88%, transparent);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 24px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+    h1 { margin: 0 0 8px; font-size: 1.8rem; }
+    p.sub { margin: 0 0 22px; opacity: 0.8; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    button.note {
+      aspect-ratio: 1 / 1;
+      border: 0;
+      border-radius: 18px;
+      background: rgba(255, 92, 138, 0.16);
+      color: var(--text);
+      font-size: 1.8rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+    button.note:hover { transform: scale(1.05); background: rgba(255, 92, 138, 0.28); }
+    button.note.opened {
+      background: var(--accent);
+      color: #fff;
+      transform: scale(0.97);
+    }
+    .message-box {
+      min-height: 76px;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.25);
+      font-size: 1.15rem;
+      line-height: 1.45;
+    }
+    .counter {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      opacity: 0.75;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <h1>Clique sur les cœurs</h1>
+    <p class="sub">J'avais envie de te laisser un petit truc ici.</p>
+
+    <div class="grid" id="grid"></div>
+
+    <div class="message-box" id="message">
+      Choisis un cœur pour lire un message.
+    </div>
+    <div class="counter" id="counter">0 / 6 découverts</div>
+  </main>
+
+  <script>
+    const messages = [
+      "Je t'aime fort.",
+      "Merci d'être toujours là pour moi.",
+      "Ton sourire me remet direct d'aplomb.",
+      "J'adore nos délires sans aucun sens.",
+      "Tu me manques dès que t'es pas là.",
+      "Bonus : tu as le droit à un câlin immédiat (ou un snack)."
+    ];
+
+    const grid = document.getElementById("grid");
+    const box = document.getElementById("message");
+    const counter = document.getElementById("counter");
+    const opened = new Set();
+
+    messages.forEach((msg, index) => {
+      const btn = document.createElement("button");
+      btn.className = "note";
+      btn.textContent = "💌";
+      btn.setAttribute("aria-label", `Message ${index + 1}`);
+
+      btn.addEventListener("click", () => {
+        btn.textContent = "❤️";
+        btn.classList.add("opened");
+        opened.add(index);
+
+        if (opened.size === messages.length) {
+          box.textContent = `${msg} — Et voilà, tu as tout débloqué. Je t'aime.`;
+        } else {
+          box.textContent = msg;
+        }
+        counter.textContent = `${opened.size} / ${messages.length} découverts`;
+      });
+
+      grid.appendChild(btn);
+    });
+  </script>
+</body>
+</html>
